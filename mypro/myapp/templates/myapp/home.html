@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover the menu, book a table, and visit Juicy Apple.">
+    <title>Juicy Apple | Fresh Dining</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --page: #eef1ef;
+            --ink: #171715;
+            --orange: #d6323b;
+            --orange-dark: #96352d;
+            --orange-pale: #ffe9e4;
+            --card: #f6e8df;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .page-shell {
+            width: min(100% - 48px, 1180px);
+            margin: 0 auto;
+        }
+
+        .site-header {
+            display: flex;
+            justify-content: center;
+            padding: 38px 0 28px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--orange-dark);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.7rem, 4vw, 2.45rem);
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 180ms ease, transform 180ms ease;
+        }
+
+        .brand:hover,
+        .brand:focus-visible {
+            color: var(--orange);
+            transform: translateY(-2px);
+        }
+
+        .brand-mark {
+            width: 68px;
+            height: 68px;
+            flex: none;
+        }
+
+        .main-nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 18px;
+            min-height: 48px;
+            margin-bottom: 28px;
+            padding: 8px 20px;
+            border-radius: 14px;
+            background: #303030;
+        }
+
+        .main-nav a {
+            color: #fff;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 180ms ease, transform 180ms ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a:focus-visible {
+            color: #ffc078;
+            transform: translateY(-2px);
+        }
+
+        .main-nav a:focus-visible,
+        .feature-card a:focus-visible,
+        .brand:focus-visible,
+        .footer-mark:focus-visible {
+            outline: 3px solid #ffc078;
+            outline-offset: 4px;
+        }
+
+        .promotion {
+            display: flex;
+            align-items: center;
+            min-height: 220px;
+            overflow: hidden;
+            border-radius: 18px;
+            background:
+                linear-gradient(90deg, rgb(20 18 13 / 68%), rgb(20 18 13 / 12%)),
+                url("https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=1800&q=90") center 55% / cover;
+            color: #fff;
+        }
+
+        .promotion-content {
+            max-width: 720px;
+            padding: 30px;
+        }
+
+        .promotion h1 {
+            margin: 0 0 16px;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+        }
+
+        .promotion p {
+            max-width: 660px;
+            margin: 0;
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+            padding: 20px;
+            border-radius: 18px;
+            background: var(--card);
+        }
+
+        .feature-card h2 {
+            margin: 0 0 18px;
+            font-size: clamp(1.25rem, 2vw, 1.65rem);
+        }
+
+        .feature-card img {
+            display: block;
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .feature-card p,
+        .hours {
+            font-size: 0.95rem;
+            line-height: 1.55;
+        }
+
+        .feature-card p {
+            margin: 16px 0 14px;
+        }
+
+        .feature-card a {
+            margin-top: auto;
+            padding: 5px 8px;
+            border-radius: 6px;
+            color: var(--orange-dark);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+            transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+        }
+
+        .feature-card a:hover,
+        .feature-card a:focus-visible {
+            background: var(--orange-pale);
+            color: #7d310d;
+            transform: translateX(4px);
+        }
+
+        .hours {
+            align-self: center;
+            margin: 0;
+            padding-left: 22px;
+            list-style: none;
+        }
+
+        .site-footer {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            align-items: start;
+            gap: 18px 30px;
+            padding: 18px 16px 8px;
+        }
+
+        .footer-mark {
+            display: grid;
+            width: 72px;
+            height: 72px;
+            place-items: center;
+            border: 2px solid #71877e;
+            color: var(--orange-dark);
+            transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
+        }
+
+        .footer-mark:hover,
+        .footer-mark:focus-visible {
+            background: var(--orange-dark);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .footer-mark svg {
+            width: 35px;
+            height: 54px;
+        }
+
+        .footer-rule {
+            height: 1px;
+            margin-top: 14px;
+            background: #303030;
+        }
+
+        .credit {
+            grid-column: 1 / -1;
+            margin: 18px 0 0;
+            color: #7385d2;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .credit span { color: #d65b57; }
+
+        @media (max-width: 760px) {
+            .page-shell { width: min(100% - 28px, 560px); }
+            .site-header { padding: 26px 0 20px; }
+            .brand { gap: 12px; letter-spacing: 0.12em; }
+            .brand-mark { width: 52px; height: 52px; }
+
+            .main-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 24px;
+                margin-bottom: 18px;
+                border-radius: 12px;
+            }
+
+            .promotion { min-height: 230px; }
+            .promotion-content { padding: 24px; }
+            .feature-grid { grid-template-columns: 1fr; gap: 14px; }
+            .feature-card img { height: clamp(190px, 50vw, 300px); }
+        }
+
+        @media (max-width: 390px) {
+            .page-shell { width: min(100% - 20px, 560px); }
+            .brand { font-size: 1.35rem; }
+            .brand-mark { width: 44px; height: 44px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="#home" aria-label="Juicy Apple home">
+                <svg class="brand-mark" viewBox="0 0 80 80" role="img" aria-label="Juicy Apple logo">
+                    <path d="M40 27c-8-8-25-5-29 9-5 18 9 37 21 37 4 0 6-2 9-2s5 2 9 2c12 0 26-19 21-37-4-14-21-17-31-9Z" fill="#d6323b"/>
+                    <path d="M40 27c-1-8 1-14 6-19" fill="none" stroke="#593b2b" stroke-linecap="round" stroke-width="3"/>
+                    <path d="M45 15c7-7 16-6 21-3-4 8-12 12-22 8" fill="#4d8b45"/>
+                </svg>
+                <span>Juicy Apple</span>
+            </a>
+        </header>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#menu">Our Menu</a>
+            <a href="#about">About</a>
+            <a href="#contact">Visit Us</a>
+        </nav>
+
+        <main id="home">
+            <section class="promotion" aria-labelledby="promotion-title" style="background-image: linear-gradient(90deg, rgb(20 18 13 / 68%), rgb(20 18 13 / 12%)), url('https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&amp;fit=crop&amp;w=1800&amp;q=90')">
+                <div class="promotion-content">
+                    <h1 id="promotion-title">A Fresh Taste of the Orchard</h1>
+                    <p>Celebrate the weekend with seasonal favorites at Juicy Apple. Enjoy fresh ingredients, warm hospitality, and something delicious for everyone.</p>
+                </div>
+            </section>
+
+            <section class="feature-grid" aria-label="Restaurant highlights">
+                <article class="feature-card" id="menu">
+                    <h2>Seasonal Menu</h2>
+                    <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Fresh apples from the orchard" loading="lazy">
+                    <p>Try our newest seasonal dishes, made with fresh ingredients and the bright, bold flavors Juicy Apple is known for.</p>
+                    <a href="#contact">See our new menu</a>
+                </article>
+
+                <article class="feature-card">
+                    <h2>Reserve a Table</h2>
+                    <img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A basket of crisp red apples" loading="lazy">
+                    <p>Make time for a fresh meal worth sharing. Reserve a table for your next lunch, dinner, or special occasion.</p>
+                    <a href="#contact">Book your table now</a>
+                </article>
+
+                <article class="feature-card" id="about">
+                    <h2>Opening Hours</h2>
+                    <img src="https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Apples growing in a sunlit orchard" loading="lazy">
+                    <p>Join us for a relaxed meal, prepared fresh by our kitchen team.</p>
+                    <ul class="hours">
+                        <li>Mon - Fri: 2pm - 10pm</li>
+                        <li>Sat: 2pm - 11pm</li>
+                        <li>Sun: 2pm - 9pm</li>
+                    </ul>
+                </article>
+            </section>
+        </main>
+
+        <footer class="site-footer" id="contact">
+            <a class="footer-mark" href="#home" aria-label="Back to Juicy Apple home">
+                <svg viewBox="0 0 80 80" aria-hidden="true">
+                    <path d="M40 27c-8-8-25-5-29 9-5 18 9 37 21 37 4 0 6-2 9-2s5 2 9 2c12 0 26-19 21-37-4-14-21-17-31-9Z" fill="#d6323b"/>
+                    <path d="M40 27c-1-8 1-14 6-19" fill="none" stroke="#593b2b" stroke-linecap="round" stroke-width="3"/>
+                    <path d="M45 15c7-7 16-6 21-3-4 8-12 12-22 8" fill="#4d8b45"/>
+                </svg>
+            </a>
+            <div class="footer-rule"></div>
+            <p class="credit">Designed and Developed by <span>Vigneshwaran P S 26018105</span></p>
+        </footer>
+    </div>
+</body>
+</html>
